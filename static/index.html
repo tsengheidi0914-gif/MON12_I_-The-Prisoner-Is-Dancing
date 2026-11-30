@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>犯人在跳舞</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#2a1241; --plum:#3d1f5c; --plum2:#52307a; --paper:#f3effa; --ink:#1d1030;
+  --gold:#ffc24b; --pink:#ff5c8a; --mute:#b9a9d3; --ok:#5ee0a0;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--wine);color:var(--paper);font:16px/1.6 var(--sans);min-height:100vh;
+  background-image:radial-gradient(ellipse 60% 40% at 50% -10%,rgba(255,194,75,.22),transparent 70%)}
+button,input{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+h1,h2,h3{font-family:var(--serif);margin:0}
+.title{font-size:clamp(44px,10vw,84px);font-weight:900;letter-spacing:.06em;text-align:center;margin:28px 0 4px}
+.title span{display:inline-block;animation:dance 1.4s ease-in-out 1}
+.title span:nth-child(odd){animation-delay:.1s}
+@keyframes dance{0%,100%{transform:none}25%{transform:translateY(-12px) rotate(-6deg)}75%{transform:translateY(4px) rotate(5deg)}}
+.sub{text-align:center;color:var(--mute);margin:0 0 32px}
+.panel{background:var(--plum);border:1px solid var(--plum2);border-radius:14px;padding:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--plum2);background:var(--wine);color:var(--paper)}
+input:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn{display:inline-block;padding:10px 20px;border:0;border-radius:8px;background:var(--gold);color:var(--ink);font-weight:700;cursor:pointer;margin-top:16px}
+.btn:hover:not(:disabled){filter:brightness(1.08)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--paper);border:1px solid var(--mute)}
+.btn.pink{background:var(--pink);color:#fff}
+.code{font-family:var(--serif);font-size:64px;font-weight:900;letter-spacing:.3em;color:var(--gold);text-align:center;margin:8px 0}
+.seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.seat{padding:14px;border-radius:10px;background:var(--wine);border:1px dashed var(--plum2);text-align:center;color:var(--mute)}
+.seat.on{border:1px solid var(--gold);color:var(--paper);font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;color:var(--mute);font-size:14px}
+.top b{color:var(--gold);font-family:var(--serif);letter-spacing:.2em;font-size:18px}
+.opps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:700px){.opps{grid-template-columns:1fr}}
+.pl{background:var(--plum);border:1px solid var(--plum2);border-radius:12px;padding:12px 14px}
+.pl.turn{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,194,75,.35)}
+.pl .nm{font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.pl .meta{font-size:13px;color:var(--mute)}
+.tag{font-size:12px;background:var(--pink);color:#fff;border-radius:4px;padding:0 6px;margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;min-height:24px}
+.chip{font-size:12px;background:var(--wine);border-radius:4px;padding:1px 7px;color:var(--mute)}
+.status{margin:18px 0;padding:16px 18px;border-radius:12px;background:var(--wine);border:1px solid var(--plum2);font-size:18px;font-family:var(--serif);font-weight:700}
+.status.me{border-color:var(--gold);color:var(--gold)}
+.note{margin-top:10px;padding:10px 12px;border-radius:8px;background:rgba(94,224,160,.12);color:var(--ok);font-size:15px}
+.hand{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px}
+.card{width:112px;min-height:150px;padding:10px;border-radius:10px;background:var(--paper);color:var(--ink);border:0;text-align:left;cursor:default;
+  border-top:6px solid var(--plum2);display:flex;flex-direction:column;gap:6px;transition:transform .15s}
+.card b{font-family:var(--serif);font-size:20px;line-height:1.2}
+.card small{font-size:12px;line-height:1.4;color:#5b4a78}
+.card.k-犯人{border-top-color:var(--pink)}.card.k-偵探{border-top-color:var(--gold)}.card.k-神犬{border-top-color:#6aa8ff}
+.card.k-共犯{border-top-color:#c06bff}.card.k-不在場證明{border-top-color:var(--ok)}
+.card.play{cursor:pointer}
+.card.play:hover{transform:translateY(-6px) rotate(-1.5deg)}
+.card.sel{transform:translateY(-12px);box-shadow:0 0 0 3px var(--gold)}
+.card.dim{opacity:.45}
+.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:18px}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+ul.log{list-style:none;margin:8px 0 0;padding:0;font-size:14px;color:var(--mute)}
+ul.log li{padding:3px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+ul.log li:last-child{color:var(--paper)}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+td,th{padding:8px 6px;text-align:left;border-bottom:1px solid var(--plum2)}
+td.n,th.n{text-align:right}
+.veil{position:fixed;inset:0;background:rgba(20,8,32,.82);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+.modal{background:var(--plum);border:1px solid var(--gold);border-radius:16px;padding:24px;max-width:480px;width:100%}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--pink);color:#fff;padding:10px 18px;border-radius:8px;z-index:9;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const $app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ses = null, S = null, sel = null, lastJson = '', timer = null;
+try { ses = JSON.parse(localStorage.getItem('culprit-ses') || 'null'); } catch (e) {}
+function saveSes(v){ ses = v; try { v ? localStorage.setItem('culprit-ses', JSON.stringify(v)) : localStorage.removeItem('culprit-ses'); } catch (e) {} }
+
+async function call(path, body) {
+  const r = await fetch('/api/' + path, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body || {})});
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.error || '發生錯誤');
+  return d;
+}
+function toast(msg) {
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 2600);
+}
+async function act(path, body) {
+  try { await call(path, {...ses, ...body}); sel = null; await refresh(true); }
+  catch (e) { toast(e.message); }
+}
+
+/* ---------- 入口 ---------- */
+function renderEntry() {
+  const title = [...'犯人在跳舞'].map(c => `<span>${c}</span>`).join('');
+  $app.innerHTML = `
+    <h1 class="title">${title}</h1>
+    <p class="sub">四人推理牌戲：找出犯人，或讓犯人全身而退。</p>
+    <div class="grid2">
+      <div class="panel"><h2>建立房間</h2>
+        <label for="n1">你的名稱</label><input id="n1" maxlength="12">
+        <label for="rd">總局數（4–20 局）</label><input id="rd" type="number" min="4" max="20" value="4">
+        <button class="btn" id="mk">建立房間</button></div>
+      <div class="panel"><h2>加入房間</h2>
+        <label for="n2">你的名稱</label><input id="n2" maxlength="12">
+        <label for="cd">房號（4 個字母）</label><input id="cd" maxlength="4" style="text-transform:uppercase">
+        <button class="btn" id="jn">加入房間</button></div>
+    </div>`;
+  document.getElementById('mk').onclick = async () => {
+    try { saveSes(await call('create', {name: n1.value, rounds: rd.value})); start(); } catch (e) { toast(e.message); }
+  };
+  document.getElementById('jn').onclick = async () => {
+    try { saveSes(await call('join', {name: n2.value, code: cd.value})); start(); } catch (e) { toast(e.message); }
+  };
+}
+
+/* ---------- 大廳 ---------- */
+function renderLobby() {
+  const seats = [0,1,2,3].map(i => S.players[i]
+    ? `<div class="seat on">${esc(S.players[i].name)}${i === 0 ? '（房主）' : ''}</div>`
+    : `<div class="seat">等待玩家…</div>`).join('');
+  const host = S.me === 0;
+  $app.innerHTML = `
+    <h1 class="title" style="font-size:44px">等待玩家加入</h1>
+    <p class="sub">把房號傳給朋友，湊滿 4 人即可開始（共 ${S.total_rounds} 局）</p>
+    <div class="panel"><div class="code">${esc(S.code)}</div><div class="seats">${seats}</div>
+    <div style="text-align:center">
+      ${host ? `<button class="btn" id="go" ${S.players.length < 4 ? 'disabled' : ''}>開始遊戲</button>`
+             : `<p style="color:var(--mute)">等待房主開始遊戲…</p>`}
+      <button class="btn ghost" id="lv" style="margin-left:8px">離開</button></div></div>`;
+  const go = document.getElementById('go'); if (go) go.onclick = () => act('start');
+  document.getElementById('lv').onclick = leave;
+}
+
+/* ---------- 遊戲 ---------- */
+function cardHtml(name, cls, idx, attrs = '') {
+  return `<button class="card k-${esc(name)} ${cls}" data-i="${idx}" ${attrs}><b>${esc(name)}</b><small>${esc(S.cards[name] || '')}</small></button>`;
+}
+function renderGame() {
+  const n = S.players.length, me = S.me;
+  const order = [1,2,3].map(k => (me + k) % n);
+  const oppHtml = order.map(i => {
+    const p = S.players[i];
+    return `<div class="pl ${S.current === i ? 'turn' : ''}">
+      <div class="nm"><span>${esc(p.name)}${p.accomplice ? '<span class="tag">共犯</span>' : ''}</span><span>${p.score} 分</span></div>
+      <div class="meta">手牌 ${p.count} 張</div>
+      <div class="chips">${p.played.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div></div>`;
+  }).join('');
+  const mine = S.players[me];
+
+  let status, cls = '';
+  if (S.phase !== 'playing') status = '本局結束';
+  else if (S.prompt) { status = S.prompt.text; cls = 'me'; }
+  else if (S.waiting) status = S.waiting;
+  else if (S.current === me) { status = '輪到你出牌，請選一張牌'; cls = 'me'; }
+  else status = `輪到 ${esc(S.players[S.current].name)} 出牌…`;
+
+  let promptHtml = '';
+  if (S.prompt && S.prompt.type === 'player')
+    promptHtml = `<div class="opts">${S.prompt.options.map(o => `<button class="btn pink" data-v="${o.value}">${esc(o.label)}</button>`).join('')}</div>`;
+  if (S.prompt && S.prompt.type === 'cards')
+    promptHtml = `<div class="hand">${S.prompt.cards.map((c, i) => cardHtml(c, 'play', i, `data-v="${i}"`)).join('')}</div>`;
+
+  const myTurn = S.phase === 'playing' && S.current === me && !S.prompt && !S.waiting;
+  const handHtml = S.prompt && S.prompt.type === 'cards' ? '' : S.hand.map((c, i) => {
+    const ok = myTurn && S.legal.includes(i);
+    return cardHtml(c, `${ok ? 'play' : ''} ${myTurn && !ok ? 'dim' : ''} ${sel === i ? 'sel' : ''}`, i, ok ? 'data-h="1"' : 'tabindex="-1"');
+  }).join('');
+
+  $app.innerHTML = `
+    <div class="top"><span>房號 <b>${esc(S.code)}</b></span><span>第 ${S.round} / ${S.total_rounds} 局</span>
+      <button class="btn ghost" id="lv" style="margin:0;padding:4px 12px">離開</button></div>
+    <div class="opps">${oppHtml}</div>
+    <div class="status ${cls}">${status}${promptHtml}
+      ${S.private ? `<div class="note">${esc(S.private)}</div>` : ''}</div>
+    <div class="pl ${S.current === me ? 'turn' : ''}">
+      <div class="nm"><span>${esc(mine.name)}（你）${mine.accomplice ? '<span class="tag">共犯</span>' : ''}</span><span>${mine.score} 分</span></div>
+      <div class="chips">${mine.played.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div>
+      <div class="hand">${handHtml}</div>
+      ${myTurn ? `<button class="btn" id="pl" ${sel === null ? 'disabled' : ''}>${sel === null ? '先選一張牌' : '打出【' + esc(S.hand[sel]) + '】'}</button>` : ''}
+    </div>
+    <div class="cols"><div class="panel"><h3>牌桌紀錄</h3><ul class="log">${S.log.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>
+    <div class="panel"><h3>目前分數</h3><table>${S.players.map(p => `<tr><td>${esc(p.name)}</td><td class="n">${p.score}</td></tr>`).join('')}</table></div></div>
+    ${S.phase === 'round_over' || S.phase === 'game_over' ? resultModal() : ''}`;
+
+  document.getElementById('lv').onclick = leave;
+  $app.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { sel = +b.dataset.i; lastJson = ''; render(); });
+  $app.querySelectorAll('.status [data-v]').forEach(b => b.onclick = () => act('choose', {value: +b.dataset.v}));
+  const pl = document.getElementById('pl'); if (pl) pl.onclick = () => act('play', {index: sel});
+  const nx = document.getElementById('nx'); if (nx) nx.onclick = () => act('next');
+  const bye = document.getElementById('bye'); if (bye) bye.onclick = leave;
+}
+function resultModal() {
+  const r = S.result, over = S.phase === 'game_over';
+  const rows = S.players.map((p, i) => {
+    let role = i === r.criminal ? '犯人' : r.accomplices.includes(i) ? '共犯' : '';
+    return `<tr><td>${esc(p.name)} ${role ? `<span class="tag">${role}</span>` : ''}</td><td class="n">+${r.scores[i]}</td><td class="n">${p.score}</td></tr>`;
+  }).join('');
+  const btn = over ? `<button class="btn" id="bye">回到首頁</button>`
+    : S.me === 0 ? `<button class="btn" id="nx">開始下一局</button>` : `<p style="color:var(--mute)">等待房主開始下一局…</p>`;
+  return `<div class="veil"><div class="modal">
+    <h2>${esc(r.text)}</h2>
+    <table><tr><th>玩家</th><th class="n">本局</th><th class="n">總分</th></tr>${rows}</table>
+    ${over ? `<h3 style="margin-top:16px;color:var(--gold)">冠軍：${S.champions.map(esc).join('、')}${S.champions.length > 1 ? '（平手）' : ''}</h3>` : ''}
+    ${btn}</div></div>`;
+}
+
+/* ---------- 流程 ---------- */
+function render() {
+  if (!ses) return renderEntry();
+  if (!S) { $app.innerHTML = '<p class="sub">連線中…</p>'; return; }
+  S.phase === 'lobby' ? renderLobby() : renderGame();
+}
+async function refresh(force) {
+  if (!ses) return;
+  try {
+    S = await call('state', ses);
+    const j = JSON.stringify(S);
+    if (force || j !== lastJson) { lastJson = j; render(); }
+  } catch (e) {
+    if (/找不到/.test(e.message)) { toast(e.message); leave(); }
+  }
+}
+function start() { S = null; lastJson = ''; sel = null; render(); refresh(true); clearInterval(timer); timer = setInterval(refresh, 1200); }
+function leave() { clearInterval(timer); saveSes(null); S = null; lastJson = ''; render(); }
+
+if (ses) start(); else render();
+</script>
+</body>
+</html>

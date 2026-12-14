@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>犯人在跳舞</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#21102f;--panel:#38204d;--panel2:#4b3062;--paper:#fbf7ef;--ink:#24152e;--gold:#f4c66a;--pink:#ed7897;--muted:#c9bad5;--green:#8bd6b0}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:"Noto Sans TC",sans-serif;background:var(--bg);color:var(--paper)}
+body{background-image:radial-gradient(ellipse at 50% -10%,#69446c 0,transparent 48%)}
+button,input{font:inherit}.wrap{max-width:1440px;margin:auto;padding:22px}
+h1,h2,h3{font-family:"Noto Serif TC",serif;margin:0}
+.title{text-align:center;font-size:clamp(42px,7vw,76px);letter-spacing:.08em;margin:22px 0 4px}
+.sub{text-align:center;color:var(--muted);margin:0 0 28px}
+.panel{background:var(--panel);border:1px solid var(--panel2);border-radius:16px;padding:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;color:var(--muted);font-size:14px;margin:12px 0 5px}
+input{width:100%;padding:11px;border-radius:9px;border:1px solid var(--panel2);background:var(--bg);color:white}
+.btn{border:0;border-radius:9px;padding:10px 18px;background:var(--gold);color:var(--ink);font-weight:800;cursor:pointer;margin-top:12px}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn.ghost{background:transparent;border:1px solid var(--muted);color:var(--paper)}.btn.pink{background:var(--pink)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);margin-bottom:14px}
+.top strong{color:var(--gold);font-size:20px;letter-spacing:.18em}
+.code{font-size:60px;color:var(--gold);text-align:center;font-weight:900;letter-spacing:.3em}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.seat{padding:14px;background:var(--bg);border:1px dashed var(--panel2);border-radius:10px;text-align:center;color:var(--muted)}
+.seat.on{border:1px solid var(--gold);color:white}
+.notice{background:#5b3a24;border:1px solid #d9a45b;color:#ffe2a7;padding:12px 14px;border-radius:10px;margin:12px 0}
+.opps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.player{background:var(--panel);border:1px solid var(--panel2);border-radius:12px;padding:12px}
+.player.turn{border-color:var(--gold);box-shadow:0 0 0 2px #f4c66a44}
+.nm{display:flex;justify-content:space-between;gap:8px;font-weight:800}
+.meta{font-size:13px;color:var(--muted);margin-top:3px}
+.tag{font-size:11px;background:var(--pink);color:white;padding:2px 6px;border-radius:5px;margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chip{font-size:12px;padding:2px 7px;background:var(--bg);border-radius:5px;color:var(--muted)}
+.status{background:#2c193d;border:1px solid var(--panel2);border-radius:12px;padding:14px 16px;margin:14px 0;font-family:"Noto Serif TC",serif;font-weight:700;font-size:18px}
+.status.me{border-color:var(--gold);color:var(--gold)}
+.game-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.85fr);gap:16px;align-items:start}
+.hand-panel{min-width:0}.hand{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.card{width:clamp(112px,12vw,150px);min-height:220px;border:2px solid #d8cdbd;border-radius:12px;background:var(--paper);color:var(--ink);padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;box-shadow:0 5px 12px #0003;cursor:default}
+.card img{width:100%;height:135px;object-fit:contain;border-radius:6px;background:#fff}
+.card b{font-family:"Noto Serif TC",serif;font-size:17px;line-height:1.25}
+.card small{font-size:11px;line-height:1.35;color:#62556a}
+.card.play{cursor:pointer;border-color:#e0b74e}.card.play:hover{transform:translateY(-5px)}
+.card.sel{outline:3px solid var(--gold);transform:translateY(-8px)}
+.card.dim{opacity:.45}
+.card-back{width:100%;height:135px;border-radius:6px;background:linear-gradient(145deg,#422653,#21102f);display:grid;place-items:center;color:var(--gold);font-size:42px}
+.side-stack{display:grid;gap:16px;position:sticky;top:12px}
+ul.log{list-style:none;margin:8px 0 0;padding:0;max-height:440px;overflow:auto;color:var(--muted);font-size:13px}
+ul.log li{padding:7px 2px;border-bottom:1px solid #ffffff12}
+ul.log li:last-child{color:white}
+table{width:100%;border-collapse:collapse;margin-top:8px}td,th{padding:7px;border-bottom:1px solid var(--panel2);text-align:left}td.n,th.n{text-align:right}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.note{margin-top:10px;padding:10px;border-radius:8px;background:#8bd6b022;color:var(--green);font-size:14px}
+.veil{position:fixed;inset:0;background:#100819dd;display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+.modal{background:var(--panel);border:1px solid var(--gold);border-radius:16px;padding:22px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--pink);color:white;padding:10px 16px;border-radius:9px;z-index:10}
+@media(max-width:850px){.game-layout{grid-template-columns:1fr}.side-stack{position:static}.opps{grid-template-columns:1fr}.seats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.wrap{padding:12px}.grid2{grid-template-columns:1fr}.card{width:calc(50% - 7px);max-width:145px;min-height:200px}.card img{height:118px}.code{font-size:44px}.status{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const $app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CARD_IMAGES={
+ '第一發現者':'first_discoverer.webp','犯人':'criminal.webp','偵探':'detective.webp',
+ '共犯':'accomplice.webp','不在場證明':'alibi.webp','神犬':'hound.webp',
+ '普通人':'ordinary.webp','交易':'trade.webp','目擊者':'witness.webp','謠言':'rumor.webp'
+};
+let ses=null,S=null,sel=null,lastJson='',timer=null,leaving=false;
+try{ses=JSON.parse(localStorage.getItem('culprit-ses')||'null')}catch(e){}
+function saveSes(v){ses=v;try{v?localStorage.setItem('culprit-ses',JSON.stringify(v)):localStorage.removeItem('culprit-ses')}catch(e){}}
+async function call(path,body){const r=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});const d=await r.json();if(!r.ok)throw new Error(d.error||'發生錯誤');return d}
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3000)}
+async function act(path,body){try{await call(path,{...ses,...body});sel=null;await refresh(true)}catch(e){toast(e.message)}}
+
+function renderEntry(){
+ $app.innerHTML=`<h1 class="title">犯人在跳舞</h1><p class="sub">四人推理牌戲・找出犯人，或讓犯人全身而退</p>
+ <div class="grid2"><div class="panel"><h2>建立房間</h2><label>你的名稱</label><input id="n1" maxlength="12"><label>總局數（4–20 局）</label><input id="rd" type="number" min="4" max="20" value="4"><button class="btn" id="mk">建立房間</button></div>
+ <div class="panel"><h2>加入房間</h2><label>你的名稱</label><input id="n2" maxlength="12"><label>房號（4 個字母）</label><input id="cd" maxlength="4"><button class="btn" id="jn">加入房間</button></div></div>`;
+ document.getElementById('mk').onclick=async()=>{try{saveSes(await call('create',{name:document.getElementById('n1').value,rounds:document.getElementById('rd').value}));start()}catch(e){toast(e.message)}};
+ document.getElementById('jn').onclick=async()=>{try{saveSes(await call('join',{name:document.getElementById('n2').value,code:document.getElementById('cd').value}));start()}catch(e){toast(e.message)}};
+}
+function renderLobby(){
+ const seats=[0,1,2,3].map(i=>S.players[i]?`<div class="seat on">${esc(S.players[i].name)}${i===0?'（房主）':''}</div>`:`<div class="seat">等待玩家…</div>`).join('');
+ $app.innerHTML=`<h1 class="title">等待玩家加入</h1><p class="sub">分享房號，湊滿 4 人即可開始（共 ${S.total_rounds} 局）</p>
+ <div class="panel"><div class="code">${esc(S.code)}</div><div class="seats">${seats}</div>
+ ${S.notice?`<div class="notice">${esc(S.notice)}</div>`:''}
+ <div style="text-align:center">${S.me===0?`<button class="btn" id="go" ${S.players.length!==4?'disabled':''}>開始遊戲</button>`:`<p style="color:var(--muted)">等待房主開始遊戲…</p>`}
+ <button class="btn ghost" id="lv">離開房間</button></div></div>`;
+ const go=document.getElementById('go');if(go)go.onclick=()=>act('start');document.getElementById('lv').onclick=leave;
+}
+function cardHtml(name,cls,idx,attrs=''){
+ const file=name==='普通人' ? `ordinary${idx%9===0?'':idx%9}.webp` : (CARD_IMAGES[name]||'ordinary.webp');
+ const src='/static/cards/'+file;
+ return `<button class="card ${cls}" data-i="${idx}" ${attrs}><img src="${src}" alt="${esc(name)}" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;card-back&quot;>？</div>')"><b>${esc(name)}</b><small>${esc(S.cards?.[name]||'')}</small></button>`;
+}
+function renderGame(){
+ const n=S.players.length,me=S.me;
+ const order=[1,2,3].map(k=>(me+k)%n);
+ const oppHtml=order.map(i=>{const p=S.players[i];return `<div class="player ${S.current===i?'turn':''}"><div class="nm"><span>${esc(p.name)}${p.accomplice?'<span class="tag">共犯</span>':''}</span><span>${p.score} 分</span></div><div class="meta">手牌 ${p.count} 張</div><div class="chips">${p.played.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div></div>`}).join('');
+ const mine=S.players[me];let status,cls='';
+ if(S.phase!=='playing')status='本局結束';else if(S.prompt){status=S.prompt.text;cls='me'}else if(S.waiting)status=S.waiting;else if(S.current===me){status='輪到你出牌，請選一張牌';cls='me'}else status=`輪到 ${esc(S.players[S.current].name)} 出牌…`;
+ let promptHtml='';
+ if(S.prompt?.type==='player')promptHtml=`<div class="opts">${S.prompt.options.map(o=>`<button class="btn pink" data-v="${o.value}">${esc(o.label)}</button>`).join('')}</div>`;
+ if(S.prompt?.type==='cards')promptHtml=`<div class="hand">${S.prompt.cards.map((c,i)=>cardHtml(c,'play',i,`data-v="${i}"`)).join('')}</div>`;
+ const myTurn=S.phase==='playing'&&S.current===me&&!S.prompt&&!S.waiting;
+ const handHtml=S.prompt?.type==='cards'?'':S.hand.map((c,i)=>{const ok=myTurn&&S.legal.includes(i);return cardHtml(c,`${ok?'play':''} ${myTurn&&!ok?'dim':''} ${sel===i?'sel':''}`,i,ok?'data-h="1"':'tabindex="-1"')}).join('');
+ $app.innerHTML=`<div class="top"><span>房號 <strong>${esc(S.code)}</strong></span><span>第 ${S.round} / ${S.total_rounds} 局</span><button class="btn ghost" id="lv" style="margin:0">離開房間</button></div>
+ <div class="opps">${oppHtml}</div><div class="status ${cls}">${status}${promptHtml}${S.private?`<div class="note">${esc(S.private)}</div>`:''}</div>
+ <div class="game-layout"><section class="panel hand-panel"><h2>你的手牌</h2><div class="meta">點選可出的卡牌，再按下方按鈕確認。</div><div class="hand">${handHtml||'<span class="meta">目前沒有手牌</span>'}</div>
+ ${myTurn?`<button class="btn" id="pl" ${sel===null?'disabled':''}>${sel===null?'先選一張牌':'打出【'+esc(S.hand[sel])+'】'}</button>`:''}</section>
+ <aside class="side-stack"><section class="panel"><h3>出牌紀錄</h3><ul class="log">${S.log.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></section>
+ <section class="panel"><h3>目前分數</h3><table>${S.players.map(p=>`<tr><td>${esc(p.name)}</td><td class="n">${p.score} 分</td></tr>`).join('')}</table></section></aside></div>
+ ${S.phase==='round_over'||S.phase==='game_over'?resultModal():''}`;
+ document.getElementById('lv').onclick=leave;
+ $app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;lastJson='';render()});
+ $app.querySelectorAll('.status [data-v]').forEach(b=>b.onclick=()=>act('choose',{value:+b.dataset.v}));
+ const pl=document.getElementById('pl');if(pl)pl.onclick=()=>act('play',{index:sel});
+ const nx=document.getElementById('nx');if(nx)nx.onclick=()=>act('next');
+ const bye=document.getElementById('bye');if(bye)bye.onclick=leave;
+}
+function resultModal(){
+ const r=S.result,over=S.phase==='game_over';
+ const rows=S.players.map((p,i)=>{const role=i===r.criminal?'犯人':r.accomplices.includes(i)?'共犯':'';return `<tr><td>${esc(p.name)} ${role?`<span class="tag">${role}</span>`:''}</td><td class="n">+${r.scores[i]??0}</td><td class="n">${p.score}</td></tr>`}).join('');
+ const btn=over?'<button class="btn" id="bye">回到首頁</button>':S.me===0?'<button class="btn" id="nx">開始下一局</button>':'<p style="color:var(--muted)">等待房主開始下一局…</p>';
+ return `<div class="veil"><div class="modal"><h2>${esc(r.text)}</h2><table><tr><th>玩家</th><th class="n">本局</th><th class="n">總分</th></tr>${rows}</table>${over?`<h3 style="margin-top:16px;color:var(--gold)">冠軍：${S.champions.map(esc).join('、')}</h3>`:''}${btn}</div></div>`;
+}
+function render(){if(!ses)return renderEntry();if(!S){$app.innerHTML='<p class="sub">連線中…</p>';return}S.phase==='lobby'?renderLobby():renderGame()}
+async function refresh(force){if(!ses)return;try{S=await call('state',ses);const j=JSON.stringify(S);if(force||j!==lastJson){lastJson=j;render()}}catch(e){if(/找不到|重新加入/.test(e.message)){toast(e.message);saveSes(null);S=null;render()}}}
+function start(){S=null;lastJson='';sel=null;render();refresh(true);clearInterval(timer);timer=setInterval(()=>refresh(false),1200)}
+async function leave(){
+ if(leaving||!ses)return;
+ if(!confirm('確定離開房間嗎？如果正在進行遊戲，整局將取消，並通知其他玩家原因。'))return;
+ leaving=true;clearInterval(timer);
+ try{const result=await call('leave',ses);toast(result.notice||'已離開房間。')}
+ catch(e){toast('離開通知未能送達：'+e.message)}
+ finally{saveSes(null);S=null;lastJson='';sel=null;leaving=false;render()}
+}
+if(ses)start();else render();
+</script>
+</body>
+</html>

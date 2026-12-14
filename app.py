@@ -112,6 +112,15 @@ def next_round(data):
     room.next_round(data.get("token"))
     return {"ok": True}
 
+@app.post("/api/leave")
+@api
+def leave(data):
+    room = get_room(data)
+    result = room.leave(data.get("token"))
+    if not room.players:
+        ROOMS.pop(room.code, None)
+    return result
+
 
 if __name__ == "__main__":
     # host=0.0.0.0 讓同一個網路的其他裝置也能連線（用你的區網 IP）
